@@ -25,6 +25,7 @@ from kfp.dsl import (
     Model,
     Output,
 )
+
 # Image construite et poussée à l'étape 2.4. Nouveau code dans l'image = nouveau tag.
 # Surcharge possible à la compilation : PIPELINE_IMAGE=… python -m pipelines.scoring_pipeline
 PIPELINE_IMAGE = os.getenv("PIPELINE_IMAGE", "localhost:5001/scoring-pipeline:1.2.0")
@@ -98,6 +99,7 @@ def prepare_features(
         split.metadata["rows"] = len(y)
         split.metadata["positive_rate"] = round(float(y.mean()), 4)
 
+
 @dsl.component(base_image=PIPELINE_IMAGE, install_kfp_package=False)
 def detect_drift(
     reference_data: Input[Dataset],
@@ -132,6 +134,7 @@ def detect_drift(
         drift.log_metric(name, summary[name])
     drift.log_metric("evidently_drifted_columns", summary["evidently"]["drifted_columns"])
     return bool(summary["drift_detected"])
+
 
 @dsl.component(base_image=PIPELINE_IMAGE, install_kfp_package=False)
 def train_model(

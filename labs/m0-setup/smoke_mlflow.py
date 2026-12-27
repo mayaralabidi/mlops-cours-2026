@@ -19,4 +19,3 @@ with mlflow.start_run(run_name="hello-mlops") as run:
     print("Run logged successfully.")
     print(f"run_id       : {run.info.run_id}")
     print(f"artifact_uri : {run.info.artifact_uri}")
-

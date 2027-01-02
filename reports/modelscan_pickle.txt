@@ -25,5 +25,4 @@ Unsafe operator found:
 
 --- Skipped --- 
 
-Total skipped: 1 - run with --show-skipped to see the full 
-list.
+Total skipped: 1 - run with --show-skipped to see the full list.

@@ -7,5 +7,4 @@ No settings file detected at /home/labidi/mlops-cours-2026/modelscan-settings.to
 
 --- Skipped --- 
 
-Total skipped: 1 - run with --show-skipped to see the full 
-list.
+Total skipped: 1 - run with --show-skipped to see the full list.
